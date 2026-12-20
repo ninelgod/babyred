@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <script>
+    // Si este dispositivo ya vio la desintegración, se queda para siempre en el mensaje final.
+    let yaVisto = false;
+    try { yaVisto = localStorage.getItem('babyred-desintegrada') === '1'; } catch {}
+    if (yaVisto) document.documentElement.classList.add('desintegrada', 'ya-visto');
+  </script>
   <title>baby red <3 </title>
   <link rel="icon" type="image/webp" href="babyred.png">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,19 +51,22 @@
 
   </div>
 
+  <h1 id="final">NO CONFÍEN EN LAS MUJERES</h1>
+
   <audio id="bg-music" src="Lefestin.mp3" loop preload="auto"></audio>
 
   <script>
     const music  = document.getElementById('bg-music');
-    let musicStarted = false;
+    let musicaBloqueada = yaVisto;   // true desde que empieza la desintegración
+    music.volume = 0.5;
     function startMusic() {
-      if (musicStarted) return;
-      musicStarted = true;
-      music.volume = 0.5;
+      if (musicaBloqueada || !music.paused) return;
       music.play().catch(() => {});
     }
-    document.addEventListener('touchstart', startMusic, { once: true });
-    document.addEventListener('mousedown',  startMusic, { once: true });
+    // Intenta sonar al abrir; si el navegador lo bloquea, suena al primer toque.
+    startMusic();
+    ['touchstart', 'touchend', 'mousedown', 'click', 'keydown'].forEach(ev =>
+      document.addEventListener(ev, startMusic));
 
     const noWrap = document.getElementById('no-wrap');
     const yesBtn = document.getElementById('yes-btn');
@@ -198,6 +207,7 @@
       }
     }
   </script>
+  <script src="desintegrar.js"></script>
 </body>
 </html>
 
